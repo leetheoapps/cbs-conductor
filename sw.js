@@ -1,6 +1,6 @@
 // Watchtower Conductor offline helper. Online: always gets the newest page and weeks.
 // Offline (or very slow wifi): opens the copy saved on this iPad.
-const CACHE = 'cbs-a897096718';
+const CACHE = 'cbs-abe0dab313';
 const CORE = ['./', './index.html', './manifest.webmanifest', './cbsh-icon-180.png', './cbsh-icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
