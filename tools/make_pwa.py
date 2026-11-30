@@ -6,9 +6,9 @@ if i>0: h=h[i:h.rindex('</html>')+7]
 HEAD='''<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="CBS Conductor">
+<meta name="apple-mobile-web-app-title" content="CBSH">
 <meta name="theme-color" content="#6b2f3a">
-<link rel="apple-touch-icon" href="cbs-icon-180.png">
+<link rel="apple-touch-icon" href="cbsh-icon-180.png">
 <style>#netpill{position:fixed;right:10px;bottom:10px;z-index:99;font:600 13px/1 system-ui,sans-serif;padding:8px 12px;border-radius:20px;background:#fff;border:1px solid #ddd;color:#555;box-shadow:0 2px 8px rgba(0,0,0,.12);pointer-events:none;transition:opacity .4s}#netpill i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#3a9a5b}#netpill.off i{background:#c8862a}#netpill.fade{opacity:0}</style>
 '''
 t=re.search(r'<title>[^<]*</title>',h).group(0); h=h.replace(t,t+'\n'+HEAD,1)
@@ -19,5 +19,5 @@ k=h.rindex('</body>');h=h[:k]+TAIL+h[k:]
 os.makedirs('pwa',exist_ok=True); open('pwa/index.html','w',encoding='utf-8').write(h)
 ver=hashlib.sha1(h.encode()).hexdigest()[:10]
 open('pwa/sw.js','w').write(open('tools/sw.template.js').read().replace('__VER__',ver))
-for f in ('manifest.webmanifest','cbs-icon-180.png','cbs-icon-512.png','.nojekyll'):shutil.copy('tools/'+f,'pwa/'+f)
+for f in ('manifest.webmanifest','cbsh-icon-180.png','cbsh-icon-512.png','.nojekyll'):shutil.copy('tools/'+f,'pwa/'+f)
 print('built',len(h)//1024,'KB cache',ver)
