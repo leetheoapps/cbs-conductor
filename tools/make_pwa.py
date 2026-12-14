@@ -16,6 +16,10 @@ TAIL='''<div id="netpill" aria-live="polite"><i></i><span></span></div>
 <script>(function(){var p=document.getElementById('netpill'),s=p.querySelector('span'),t=null;function show(){var on=navigator.onLine;p.classList.toggle('off',!on);s.textContent=on?'Online \\u00b7 up to date':'Offline mode \\u00b7 everything is saved on this iPad';p.classList.remove('fade');clearTimeout(t);if(on)t=setTimeout(function(){p.classList.add('fade')},4000);}addEventListener('online',show);addEventListener('offline',show);show();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});})();</script>
 '''
 k=h.rindex('</body>');h=h[:k]+TAIL+h[k:]
+# Safety check: home-screen settings must sit inside <head>, or Safari makes a plain bookmark instead of an app.
+_e=re.search(r'</head\s*>',h,re.I)
+for _k in ('apple-mobile-web-app-capable','rel="manifest"','apple-touch-icon'):
+    assert _e and 0<=h.find(_k)<_e.start(), 'STOP: '+_k+' is missing or outside <head>; Safari will not install this as an app'
 os.makedirs('pwa',exist_ok=True); open('pwa/index.html','w',encoding='utf-8').write(h)
 ver=hashlib.sha1(h.encode()).hexdigest()[:10]
 open('pwa/sw.js','w').write(open('tools/sw.template.js').read().replace('__VER__',ver))
